@@ -1644,6 +1644,8 @@ const foot = `
         <li><a href="/about.html">About Newzora</a></li>
         <li><a href="/editorial-policy.html">Editorial &amp; Verification Policy</a></li>
         <li><a href="/contact.html">Newsroom Contacts &amp; Tips</a></li>
+        <li><a href="/privacy.html">Privacy Policy</a></li>
+        <li><a href="/terms.html">Terms of Use</a></li>
         <li><a href="/feed.xml">RSS Syndication Feed</a></li>
       </ul>
     </div>
@@ -2031,9 +2033,11 @@ posts.forEach((p, i) => {
         articleSection: p.category,
         author: {
           '@type': 'Organization',
-          name: 'Newzora',
-          url: SITE + '/'
+          name: 'Newzora Editorial Team',
+          url: SITE + '/about.html'
         },
+        wordCount: (p.body || '').trim().split(/\s+/).length,
+        timeRequired: `PT${Math.max(1, Math.round((p.body || '').trim().split(/\s+/).length / 200))}M`,
         publisher: {
           '@type': 'Organization',
           name: 'Newzora',
@@ -2152,13 +2156,13 @@ posts.forEach((p, i) => {
     <div class="dek">${esc(cleanDescription(bodyParagraphs[0] || ''))}</div>
 
     <div class="byline">
-      <span><strong>Newzora Technical Desk</strong></span>
+      <span>By <a href="/about.html" rel="author"><strong>Newzora Editorial Team</strong></a></span>
       <span class="mono">· ${dstr(p.date)}</span>
       <span class="time-tag">· ${icons.clock} ${readingTime(p.body)}</span>
       <span class="badge-verified" style="margin-left:auto">${icons.check} Corroborated</span>
     </div>
 
-    <img class="poster" src="/${p.image}" alt="${esc(p.title)}" width="1200" height="675" fetchpriority="high" decoding="async">
+    <img class="poster" src="/${p.image}" alt="${esc(`Newzora ${p.category} news graphic: ${p.title}`)}" width="1200" height="675" fetchpriority="high" decoding="async">
 
     <div class="body">
       ${renderBody(bodyParagraphs.slice(1))}
@@ -2343,6 +2347,15 @@ const aboutHtml = head(
     <li><b>Mobile Architecture:</b> Cellular basebands, microcode architectures, and operating system updates.</li>
   </ul>
 
+  <h2>How We Verify</h2>
+  <ul>
+    <li><b>Two reputable sources:</b> every story is cross-checked in at least two reputable, independent sources before it is published. A claim found in only one place is not published.</li>
+    <li><b>Sources named:</b> each article lists the sources it relies on, so readers can check them.</li>
+    <li><b>Corrections:</b> when an error is found, the article is corrected and the change is noted. Report an error through the <a href="/contact.html" style="color:var(--text-primary);text-decoration:underline">contact page</a>.</li>
+    <li><b>No AI-faked photos of real subjects:</b> products, people and events are shown only with real photographs or official images. Newzora adds its own layout and branding around the picture and never generates a fake image of a real subject.</li>
+  </ul>
+  <p>Articles are produced by the <b>Newzora Editorial Team</b>. See the <a href="/editorial-policy.html" style="color:var(--text-primary);text-decoration:underline">Editorial &amp; Verification Policy</a> for the full rules.</p>
+
   <h2>Media Authenticity Standard</h2>
   <p>Newzora dispatches never employ synthetic or AI-generated product mockups. All visual representations are verified manufacturer assets, official filings, or documented hardware photographs.</p>
 </div></main>`
@@ -2429,7 +2442,7 @@ const contactHtml = head(
   <div class="static-card">
     <h2 style="margin-top:0">Technical Tips &amp; Documents</h2>
     <p>We prioritize transmissions substantiated by logs, filings, hardware photographs, or source documentation.</p>
-    <p><b>Transmission Channels:</b> <a href="${SOCIALS.Instagram}" target="_blank" rel="noopener" style="color:var(--text-primary);text-decoration:underline">Instagram Direct (@new_zora)</a> or <a href="${SOCIALS.Threads}" target="_blank" rel="noopener" style="color:var(--text-primary);text-decoration:underline">Threads (@new_zora)</a></p>
+    <p><b>Transmission Channels:</b> <a href="${SOCIALS.Instagram}" target="_blank" rel="noopener" style="color:var(--text-primary);text-decoration:underline">Instagram Direct (@new_zora)</a> or <a href="${SOCIALS.Threads}" target="_blank" rel="noopener" style="color:var(--text-primary);text-decoration:underline">Threads (@new_zora)</a> or the <a href="${SOCIALS.Facebook}" target="_blank" rel="noopener" style="color:var(--text-primary);text-decoration:underline">Newzora Facebook Page</a></p>
   </div>
 
   <div class="static-card">
@@ -2440,6 +2453,106 @@ const contactHtml = head(
 + foot;
 
 fs.writeFileSync(path.join(dist, 'contact.html'), contactHtml);
+
+
+// Privacy Page
+const privacyLD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Privacy Policy — Newzora',
+  url: `${SITE}/privacy.html`,
+  description: 'What information the Newzora website does and does not collect from readers.'
+});
+
+const privacyHtml = head(
+  'Privacy Policy — Newzora',
+  'What information the Newzora website does and does not collect from readers.',
+  'img/logo.jpg',
+  `${SITE}/privacy.html`,
+  'website',
+  privacyLD
+)
++ `<main id="main-content"><div class="static-page">
+  <nav class="bc" aria-label="Breadcrumb">
+    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Privacy</span><meta itemprop="position" content="2"></li>
+    </ol>
+  </nav>
+
+  <span class="pill-cat">Reader Privacy</span>
+  <h1>Privacy Policy</h1>
+  <p class="dek">What this website does and does not collect.</p>
+
+  <h2>1. No accounts, no forms</h2>
+  <p>The Newzora website has no reader accounts, no comment forms and no newsletter sign-up. We do not ask for your name, email address or any other personal details, and we do not sell or share reader data.</p>
+
+  <h2>2. Cookies and tracking</h2>
+  <p>This website does not set its own cookies and does not run advertising or analytics trackers. The search box works inside your browser.</p>
+
+  <h2>3. Services that load with the page</h2>
+  <p>The site is served by our hosting provider, which, like any web host, processes technical request data such as IP address and browser type in order to deliver pages. Fonts are loaded from Google Fonts, so your browser also makes a request to Google when a page loads.</p>
+
+  <h2>4. Links to other sites</h2>
+  <p>Articles link to Instagram, Threads, Facebook, X and WhatsApp. When you follow those links or contact us there, the privacy policy of that platform applies.</p>
+
+  <h2>5. Questions</h2>
+  <p>Questions about this policy can be sent through the <a href="/contact.html" style="color:var(--text-primary);text-decoration:underline">contact page</a>. If this policy changes, the updated version will be published on this page.</p>
+</div></main>`
++ foot;
+
+fs.writeFileSync(path.join(dist, 'privacy.html'), privacyHtml);
+
+// Terms Page
+const termsLD = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Terms of Use — Newzora',
+  url: `${SITE}/terms.html`,
+  description: 'The terms that apply when you read and share articles from the Newzora website.'
+});
+
+const termsHtml = head(
+  'Terms of Use — Newzora',
+  'The terms that apply when you read and share articles from the Newzora website.',
+  'img/logo.jpg',
+  `${SITE}/terms.html`,
+  'website',
+  termsLD
+)
++ `<main id="main-content"><div class="static-page">
+  <nav class="bc" aria-label="Breadcrumb">
+    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="/"><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Terms</span><meta itemprop="position" content="2"></li>
+    </ol>
+  </nav>
+
+  <span class="pill-cat">Site Terms</span>
+  <h1>Terms of Use</h1>
+  <p class="dek">The terms that apply to reading and sharing Newzora.</p>
+
+  <h2>1. News and information only</h2>
+  <p>Newzora publishes technology news for general information. Every story is checked in two reputable sources before publication, but articles are not professional, financial, legal or security advice. Check the named sources before acting on any story.</p>
+
+  <h2>2. Accuracy and corrections</h2>
+  <p>We work to keep every article accurate and correct errors when they are found, as described in the <a href="/editorial-policy.html" style="color:var(--text-primary);text-decoration:underline">Editorial &amp; Verification Policy</a>. The site is provided as it is, without guarantees that it is complete or free of errors.</p>
+
+  <h2>3. Using our content</h2>
+  <p>You may share links to Newzora articles and quote short extracts with credit and a link back. Please do not republish full articles or Newzora graphics as your own.</p>
+
+  <h2>4. Trademarks and images</h2>
+  <p>Product names, logos and photographs shown in articles belong to their respective owners and are used for news reporting. Newzora is an independent publication and is not affiliated with the companies it covers.</p>
+
+  <h2>5. External links</h2>
+  <p>Newzora is not responsible for the content of external websites and platforms that articles link to.</p>
+
+  <h2>6. Changes and contact</h2>
+  <p>These terms may be updated; the current version is always on this page. Questions can be sent through the <a href="/contact.html" style="color:var(--text-primary);text-decoration:underline">contact page</a>.</p>
+</div></main>`
++ foot;
+
+fs.writeFileSync(path.join(dist, 'terms.html'), termsHtml);
 
 // 4b. Branded 404 page (Vercel serves dist/404.html for unknown routes)
 const notFoundLD = JSON.stringify({
@@ -2555,6 +2668,16 @@ const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
     <loc>${SITE}/contact.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>${SITE}/privacy.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>${SITE}/terms.html</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 ${CATEGORIES.map(c => `  <url>
     <loc>${SITE}/category/${c.slug}.html</loc>
